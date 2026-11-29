@@ -305,6 +305,13 @@ a.book-row:active, a.reading-row:active { background: var(--line); }
 .scan-key-help summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .scan-key-help ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--muted); }
 
+/* 책 목록 내려받기 */
+.choice-group { border: none; display: flex; flex-direction: column; gap: 6px; }
+.choice-group legend { font-size: 16px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.choice-group input { width: 24px; height: 24px; accent-color: var(--accent); }
+.export-dialog .dialog-actions { flex-wrap: wrap; }
+.toolbar .btn .icon { width: 20px; height: 20px; stroke: currentColor; }
+
 /* 선택 삭제 */
 .select-bar {
     position: sticky; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 5;
