@@ -38,6 +38,7 @@ App.route('/books', {
                     ${Object.entries(store.STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}
                 </select>
                 <span id="count" class="toolbar-count"></span>
+                <button id="export" class="btn btn-small btn-outline" type="button">${icon('download')} 내려받기</button>
                 <button id="select-mode" class="btn btn-small btn-outline" type="button">선택 삭제</button>
                 <a class="btn btn-small" href="#/books/new">+ 책 등록</a>
             </div>
@@ -118,6 +119,11 @@ App.route('/books', {
             if (selected.has(id)) selected.delete(id);
             else selected.add(id);
             renderRows();
+        });
+
+        // 내려받기: 전체 책 또는 지금 보이는 책(검색·필터 결과)을 엑셀이나 CSV 로
+        el.querySelector('#export').addEventListener('click', () => {
+            App.bookExport.open(books.map(b => b.id), shownIds.slice());
         });
 
         el.querySelector('#select-mode').addEventListener('click', () => {
