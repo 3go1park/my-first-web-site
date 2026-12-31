@@ -5,13 +5,14 @@
 사용법 (저장소 맨 위 폴더에서). 앱 폴더를 적지 않으면 books:
     python3 tools/release.py               # books 번호를 1 올림
     python3 tools/release.py life          # life(하루 하루 삶의 기록) 번호를 1 올림
+    python3 tools/release.py ledger        # ledger(가계부) 번호를 1 올림
     python3 tools/release.py life --check  # 바꾸지 않고 확인만 (빠진 파일이 있으면 실패)
 """
 import pathlib
 import re
 import sys
 
-APPS = ('books', 'life')
+APPS = ('books', 'life', 'ledger')
 ROOT = pathlib.Path(__file__).resolve().parent.parent / next((a for a in sys.argv[1:] if a in APPS), 'books')
 INDEX = ROOT / 'index.html'
 SW = ROOT / 'sw.js'

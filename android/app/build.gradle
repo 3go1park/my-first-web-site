@@ -1,6 +1,7 @@
-// 웹앱(../../life, ../../books)을 그대로 넣은 안드로이드 앱. 앱마다 따로 APK 를 만든다.
+// 웹앱(../../life, ../../books, ../../ledger)을 그대로 넣은 안드로이드 앱. 앱마다 따로 APK 를 만든다.
 //   life  → "하루 하루 삶의 기록"  (com.threego1park.dailylife)
 //   books → "책읽는 삶의 재미"     (com.threego1park.readinglife)
+//   ledger → "가계부"             (com.threego1park.ledger)
 plugins {
     id 'com.android.application'
 }
@@ -51,11 +52,17 @@ android {
             applicationId 'com.threego1park.readinglife'
             resValue 'string', 'app_name', '책읽는 삶의 재미'
         }
+        ledger {
+            dimension 'app'
+            applicationId 'com.threego1park.ledger'
+            resValue 'string', 'app_name', '가계부'
+        }
     }
 
     sourceSets {
         life { assets.srcDirs = ['../../life'] }
         books { assets.srcDirs = ['../../books'] }
+        ledger { assets.srcDirs = ['../../ledger'] }
     }
 
     compileOptions {
