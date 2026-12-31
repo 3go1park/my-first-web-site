@@ -118,7 +118,8 @@ textarea { resize: vertical; line-height: 1.7; }
 .over { color: var(--danger); }
 .quick .btn { flex: 1; min-height: 60px; font-size: 19px; white-space: nowrap; }
 
-.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.filters select { padding: 8px; font-size: 15px; }
 .filters input { grid-column: 1 / -1; }
 #result { display: flex; flex-direction: column; gap: 12px; }
 .totals { color: var(--muted); }
@@ -169,7 +170,7 @@ th:first-child, td:first-child { text-align: left; }
     .topbar { padding-left: 28px; padding-right: 28px; }
     .card { padding: 24px; }
     .form { width: 100%; max-width: 720px; margin: 0 auto; }
-    .filters { grid-template-columns: 1fr 160px 180px; }
+    .filters { grid-template-columns: 1fr 130px 160px 140px; }
     .filters input { grid-column: auto; }
     .three { display: grid; grid-template-columns: repeat(3, 1fr); }
     .dialog-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
