@@ -1,4 +1,4 @@
-// 통계: 분류별 지출(그 달), 최근 6개월 수입·지출
+// 통계: 분류별·결제 수단별 지출(그 달), 최근 6개월 수입·지출
 App.route('/stats', {
     title: '통계',
     render(el, ctx) {
@@ -9,10 +9,17 @@ App.route('/stats', {
         const spent = sum(list, 'expense');
         const before = sum(App.store.entriesIn(moveMonth(month, -1)), 'expense');
 
-        const byCategory = {};
-        list.filter(e => e.type === 'expense').forEach(e => { byCategory[e.category] = (byCategory[e.category] || 0) + e.amount; });
-        const rows = Object.entries(byCategory).sort((a, b) => b[1] - a[1]);
-        const top = rows.length ? rows[0][1] : 1;
+        // 그 달 지출을 key(category | method)로 묶어 큰 것부터 막대로. 누르면 param 으로 거른 내역을 연다
+        function bars(key, param) {
+            const totals = new Map();
+            list.filter(e => e.type === 'expense').forEach(e => totals.set(e[key], (totals.get(e[key]) || 0) + e.amount));
+            const rows = [...totals].sort((a, b) => b[1] - a[1]);
+            if (!rows.length) return '<p class="hint">이 달에는 지출이 없어요.</p>';
+            return `<ul class="bars">${rows.map(([name, n]) => `
+                <li><a href="#/list?m=${month}&${param}=${encodeURIComponent(name)}">
+                    <span class="bar-name">${escapeHtml(name || '지정 안 함')}</span><span class="bar-value">${won(n)} <small>${Math.round(n / spent * 100)}%</small></span>
+                    <span class="bar-track"><i style="width:${Math.max(1, n / rows[0][1] * 100)}%"></i></span></a></li>`).join('')}</ul>`;
+        }
 
         const months = Array.from({ length: 6 }, (_, i) => {
             const m = moveMonth(month, i - 5);
@@ -26,11 +33,11 @@ App.route('/stats', {
             <section class="card">
                 <div class="head"><h2>분류별 지출</h2><b>${won(spent)}</b></div>
                 ${before ? `<p class="hint">지난달보다 ${diff === 0 ? '같아요' : `${won(Math.abs(diff))} ${diff > 0 ? '더 썼어요' : '덜 썼어요'}`}</p>` : ''}
-                ${rows.length ? `<ul class="bars">${rows.map(([name, n]) => `
-                    <li><a href="#/list?m=${month}&c=${encodeURIComponent(name)}">
-                        <span class="bar-name">${escapeHtml(name)}</span><span class="bar-value">${won(n)} <small>${Math.round(n / spent * 100)}%</small></span>
-                        <span class="bar-track"><i style="width:${Math.max(1, n / top * 100)}%"></i></span></a></li>`).join('')}</ul>`
-                : '<p class="hint">이 달에는 지출이 없어요.</p>'}
+                ${bars('category', 'c')}
+            </section>
+            <section class="card">
+                <div class="head"><h2>결제 수단별 지출</h2><b>${won(spent)}</b></div>
+                ${bars('method', 'p')}
             </section>
             <section class="card">
                 <div class="head"><h2>최근 6개월 수입·지출</h2>
